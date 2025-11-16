@@ -1,0 +1,112 @@
+package com.example.employemanagement;
+
+import android.os.Bundle;
+import android.text.TextUtils;
+import android.util.Patterns;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.Spinner;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+public class AddEditEmployeeActivity extends AppCompatActivity {
+
+    EditText etName, etEmpId, etDept, etPhone, etEmail, etAddress, etDob, etSalary;
+    Spinner spinnerGender;
+    Button btnSave;
+    DBHelper db;
+    int editingId = -1;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_add_edit);
+
+        db = new DBHelper(this);
+        etName = findViewById(R.id.etName);
+        etEmpId = findViewById(R.id.etEmpId);
+        etDept = findViewById(R.id.etDept);
+        etPhone = findViewById(R.id.etPhone);
+        etEmail = findViewById(R.id.etEmail);
+        etAddress = findViewById(R.id.etAddress);
+        etDob = findViewById(R.id.etDob);
+        etSalary = findViewById(R.id.etSalary);
+        spinnerGender = findViewById(R.id.spinnerGender);
+        btnSave = findViewById(R.id.btnSave);
+
+        String[] genders = {"Male", "Female", "Other"};
+        spinnerGender.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, genders));
+
+        if (getIntent() != null && getIntent().hasExtra("id")) {
+            editingId = getIntent().getIntExtra("id", -1);
+            Employee e = db.getEmployee(editingId);
+            if (e != null) {
+                etName.setText(e.getName());
+                etEmpId.setText(e.getEmployeeId());
+                etDept.setText(e.getDepartment());
+                etPhone.setText(e.getPhone());
+                etEmail.setText(e.getEmail());
+                etAddress.setText(e.getAddress());
+                etDob.setText(e.getDob());
+                etSalary.setText(String.valueOf(e.getSalary()));
+                if (e.getGender() != null) {
+                    int pos = 0;
+                    for (int i = 0; i < genders.length; i++) if (genders[i].equalsIgnoreCase(e.getGender())) pos = i;
+                    spinnerGender.setSelection(pos);
+                }
+            }
+        }
+
+        btnSave.setOnClickListener(v -> {
+            String name = etName.getText().toString().trim();
+            String empid = etEmpId.getText().toString().trim();
+            String dept = etDept.getText().toString().trim();
+            String phone = etPhone.getText().toString().trim();
+            String email = etEmail.getText().toString().trim();
+            String address = etAddress.getText().toString().trim();
+            String dob = etDob.getText().toString().trim();
+            String gender = spinnerGender.getSelectedItem().toString();
+            String salaryStr = etSalary.getText().toString().trim();
+
+            if (TextUtils.isEmpty(name) || TextUtils.isEmpty(empid)) {
+                Toast.makeText(this, "Name and Employee ID are required", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            if (!TextUtils.isEmpty(email) && !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+                Toast.makeText(this, "Invalid email", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            double salary = 0;
+            if (!TextUtils.isEmpty(salaryStr)) {
+                try {
+                    salary = Double.parseDouble(salaryStr);
+                    if (salary < 0) { Toast.makeText(this, "Salary can't be negative", Toast.LENGTH_SHORT).show(); return; }
+                } catch (NumberFormatException ex) {
+                    Toast.makeText(this, "Invalid salary", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+            }
+
+            if (editingId == -1) {
+                long id = db.addEmployee(name, empid, dept, phone, email, address, dob, gender, salary);
+                if (id > 0) {
+                    Toast.makeText(this, "Saved", Toast.LENGTH_SHORT).show();
+                    finish();
+                } else {
+                    Toast.makeText(this, "Error saving", Toast.LENGTH_SHORT).show();
+                }
+            } else {
+                boolean ok = db.updateEmployee(editingId, name, empid, dept, phone, email, address, dob, gender, salary);
+                if (ok) {
+                    Toast.makeText(this, "Updated", Toast.LENGTH_SHORT).show();
+                    finish();
+                } else {
+                    Toast.makeText(this, "Error updating", Toast.LENGTH_SHORT).show();
+                }
+            }
+        });
+    }
+}
+
