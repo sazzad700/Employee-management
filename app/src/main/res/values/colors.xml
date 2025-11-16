@@ -2,4 +2,10 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    
+    <!-- Beautiful gradient colors for splash screen -->
+    <color name="splash_gradient_start">#667EEA</color>
+    <color name="splash_gradient_end">#764BA2</color>
+    <color name="splash_text_color">#FFFFFF</color>
+    <color name="splash_accent">#FFFFFF</color>
 </resources>
