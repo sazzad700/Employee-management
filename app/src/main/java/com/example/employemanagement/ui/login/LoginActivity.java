@@ -15,7 +15,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
 import com.example.employemanagement.R;
-import com.example.employemanagement.ui.main.MainActivity;
+import com.example.employemanagement.ui.dashboard.DashboardActivity;
 
 public class LoginActivity extends AppCompatActivity {
 
@@ -46,7 +46,7 @@ public class LoginActivity extends AppCompatActivity {
                 return;
             }
             if (u.equals(ADMIN_USER) && p.equals(ADMIN_PASS)) {
-                startActivity(new Intent(this, MainActivity.class));
+                startActivity(new Intent(this, DashboardActivity.class));
                 finish();
             } else {
                 Toast.makeText(this, "Invalid credentials", Toast.LENGTH_SHORT).show();

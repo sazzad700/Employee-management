@@ -191,6 +191,82 @@ public class DBHelper extends SQLiteOpenHelper {
         return list;
     }
 
+    /**
+     * Get total count of employees
+     */
+    public int getTotalEmployeeCount() {
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor c = db.rawQuery("SELECT COUNT(*) FROM " + TABLE_EMPLOYEE, null);
+        int count = 0;
+        if (c.moveToFirst()) {
+            count = c.getInt(0);
+        }
+        c.close();
+        return count;
+    }
+
+    /**
+     * Get count of employees by department
+     */
+    public int getEmployeeCountByDepartment(String department) {
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor c = db.rawQuery("SELECT COUNT(*) FROM " + TABLE_EMPLOYEE + " WHERE " + COL_DEPT + "=?",
+                new String[]{department});
+        int count = 0;
+        if (c.moveToFirst()) {
+            count = c.getInt(0);
+        }
+        c.close();
+        return count;
+    }
+
+    /**
+     * Get all unique departments
+     */
+    public ArrayList<String> getAllDepartments() {
+        ArrayList<String> departments = new ArrayList<>();
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor c = db.rawQuery("SELECT DISTINCT " + COL_DEPT + " FROM " + TABLE_EMPLOYEE + " ORDER BY " + COL_DEPT, null);
+        if (c.moveToFirst()) {
+            do {
+                String dept = c.getString(c.getColumnIndexOrThrow(COL_DEPT));
+                if (dept != null && !dept.isEmpty()) {
+                    departments.add(dept);
+                }
+            } while (c.moveToNext());
+        }
+        c.close();
+        return departments;
+    }
+
+    /**
+     * Get recently added employees (last N employees)
+     */
+    public ArrayList<Employee> getRecentlyAddedEmployees(int limit) {
+        ArrayList<Employee> list = new ArrayList<>();
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor c = db.rawQuery("SELECT * FROM " + TABLE_EMPLOYEE + " ORDER BY " + COL_ID + " DESC LIMIT ?",
+                new String[]{String.valueOf(limit)});
+        if (c.moveToFirst()) {
+            do {
+                list.add(new Employee(
+                        c.getInt(c.getColumnIndexOrThrow(COL_ID)),
+                        c.getString(c.getColumnIndexOrThrow(COL_NAME)),
+                        c.getString(c.getColumnIndexOrThrow(COL_EMP_ID)),
+                        c.getString(c.getColumnIndexOrThrow(COL_DEPT)),
+                        c.getString(c.getColumnIndexOrThrow(COL_PHONE)),
+                        c.getString(c.getColumnIndexOrThrow(COL_EMAIL)),
+                        c.getString(c.getColumnIndexOrThrow(COL_ADDRESS)),
+                        c.getString(c.getColumnIndexOrThrow(COL_DOB)),
+                        c.getString(c.getColumnIndexOrThrow(COL_GENDER)),
+                        c.getDouble(c.getColumnIndexOrThrow(COL_SALARY))
+                ));
+            } while (c.moveToNext());
+        }
+        c.close();
+        return list;
+    }
+
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldV, int newV) {
         db.execSQL("DROP TABLE IF EXISTS " + TABLE_EMPLOYEE);
