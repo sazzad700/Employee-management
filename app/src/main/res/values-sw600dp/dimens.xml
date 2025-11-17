@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dimensions for extra large screens (600dp+) - Tablets -->
+    
+    <!-- Text Sizes - Much larger for tablets -->
+    <dimen name="text_size_title">40sp</dimen>
+    <dimen name="text_size_large_title">44sp</dimen>
+    <dimen name="text_size_huge">60sp</dimen>
+    <dimen name="text_size_massive">80sp</dimen>
+    
+    <!-- Splash Screen -->
+    <dimen name="splash_animation_size">360dp</dimen>
+    <dimen name="splash_circle_size_1">400dp</dimen>
+    <dimen name="splash_circle_size_2">350dp</dimen>
+    <dimen name="splash_bottom_margin">140dp</dimen>
+    
+    <!-- Login Screen - Constrain width for tablets -->
+    <dimen name="login_container_margin">120dp</dimen>
+    <dimen name="login_input_margin_top">60dp</dimen>
+    
+    <!-- Dashboard - More padding for tablets -->
+    <dimen name="dashboard_header_padding_horizontal">32dp</dimen>
+    <dimen name="dashboard_content_padding">24dp</dimen>
+    <dimen name="dashboard_card_padding">40dp</dimen>
+    <dimen name="dashboard_card_min_height">240dp</dimen>
+    
+    <!-- Department Card -->
+    <dimen name="dept_card_min_height">180dp</dimen>
+    <dimen name="dept_card_padding">28dp</dimen>
+    
+    <!-- Recent Employee Card -->
+    <dimen name="recent_card_min_height">80dp</dimen>
+    <dimen name="recent_card_padding">20dp</dimen>
+    
+    <!-- Icon Sizes for Cards - Much larger for tablets -->
+    <dimen name="icon_size_xlarge">64dp</dimen>
+    <dimen name="icon_size_xxlarge">88dp</dimen>
+    <dimen name="icon_emoji_size_dept">36sp</dimen>
+    <dimen name="icon_emoji_size_recent">28sp</dimen>
+</resources>
+

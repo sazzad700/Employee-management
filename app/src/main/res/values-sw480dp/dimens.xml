@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dimensions for large screens (480dp - 599dp) -->
+    
+    <!-- Text Sizes - Larger for large screens -->
+    <dimen name="text_size_title">34sp</dimen>
+    <dimen name="text_size_large_title">38sp</dimen>
+    <dimen name="text_size_huge">50sp</dimen>
+    <dimen name="text_size_massive">68sp</dimen>
+    
+    <!-- Splash Screen -->
+    <dimen name="splash_animation_size">300dp</dimen>
+    <dimen name="splash_circle_size_1">320dp</dimen>
+    <dimen name="splash_circle_size_2">270dp</dimen>
+    <dimen name="splash_bottom_margin">110dp</dimen>
+    
+    <!-- Login Screen -->
+    <dimen name="login_container_margin">36dp</dimen>
+    <dimen name="login_input_margin_top">52dp</dimen>
+    
+    <!-- Dashboard -->
+    <dimen name="dashboard_header_padding_horizontal">24dp</dimen>
+    <dimen name="dashboard_content_padding">18dp</dimen>
+    <dimen name="dashboard_card_padding">32dp</dimen>
+    <dimen name="dashboard_card_min_height">200dp</dimen>
+    
+    <!-- Department Card -->
+    <dimen name="dept_card_min_height">160dp</dimen>
+    <dimen name="dept_card_padding">22dp</dimen>
+    
+    <!-- Recent Employee Card -->
+    <dimen name="recent_card_min_height">70dp</dimen>
+    <dimen name="recent_card_padding">16dp</dimen>
+    
+    <!-- Icon Sizes for Cards - Larger for large screens -->
+    <dimen name="icon_size_xlarge">56dp</dimen>
+    <dimen name="icon_size_xxlarge">72dp</dimen>
+    <dimen name="icon_emoji_size_dept">30sp</dimen>
+    <dimen name="icon_emoji_size_recent">24sp</dimen>
+</resources>
+

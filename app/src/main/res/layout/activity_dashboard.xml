@@ -18,16 +18,16 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@color/white"
-            android:paddingStart="20dp"
-            android:paddingEnd="20dp"
-            android:paddingTop="16dp"
-            android:paddingBottom="16dp"
+            android:paddingStart="@dimen/dashboard_header_padding_horizontal"
+            android:paddingEnd="@dimen/dashboard_header_padding_horizontal"
+            android:paddingTop="@dimen/dashboard_header_padding_vertical"
+            android:paddingBottom="@dimen/dashboard_header_padding_vertical"
             android:elevation="2dp">
 
             <ImageView
                 android:id="@+id/ivProfile"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
+                android:layout_width="@dimen/profile_image_size"
+                android:layout_height="@dimen/profile_image_size"
                 android:layout_alignParentStart="true"
                 android:layout_centerVertical="true"
                 android:background="@drawable/profile_circle"
@@ -42,7 +42,7 @@
                 android:layout_centerVertical="true"
                 android:layout_marginStart="12dp"
                 android:text="Admin Dashboard"
-                android:textSize="18sp"
+                android:textSize="@dimen/text_size_large"
                 android:textStyle="bold"
                 android:textColor="@color/login_text_primary" />
 
@@ -65,14 +65,14 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="16dp">
+            android:padding="@dimen/dashboard_content_padding">
 
             <!-- Total Employees Card (Large Yellow Card) -->
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                app:cardCornerRadius="20dp"
+                app:cardCornerRadius="@dimen/card_corner_radius_xlarge"
                 app:cardElevation="2dp"
                 app:strokeWidth="0dp"
                 app:cardBackgroundColor="@color/card_yellow">
@@ -80,8 +80,8 @@
                 <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:padding="28dp"
-                    android:minHeight="180dp">
+                    android:padding="@dimen/dashboard_card_padding"
+                    android:minHeight="@dimen/dashboard_card_min_height">
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -89,7 +89,7 @@
                         android:layout_alignParentTop="true"
                         android:layout_alignParentStart="true"
                         android:text="TOTAL EMPLOYEES"
-                        android:textSize="13sp"
+                        android:textSize="@dimen/text_size_small"
                         android:textStyle="bold"
                         android:textColor="#99000000"
                         android:letterSpacing="0.1" />
@@ -106,7 +106,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="0"
-                            android:textSize="64sp"
+                            android:textSize="@dimen/text_size_massive"
                             android:textStyle="bold"
                             android:textColor="#000000"
                             android:letterSpacing="-0.03" />
@@ -117,14 +117,14 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
                             android:text="Active employees in system"
-                            android:textSize="14sp"
+                            android:textSize="@dimen/text_size_medium"
                             android:textColor="#99000000" />
 
                     </LinearLayout>
 
                     <FrameLayout
-                        android:layout_width="64dp"
-                        android:layout_height="64dp"
+                        android:layout_width="@dimen/icon_size_xxlarge"
+                        android:layout_height="@dimen/icon_size_xxlarge"
                         android:layout_alignParentEnd="true"
                         android:layout_centerVertical="true"
                         android:background="@drawable/icon_circle_white"
@@ -157,7 +157,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Recently Added Employees"
-                android:textSize="18sp"
+                android:textSize="@dimen/text_size_large"
                 android:textStyle="bold"
                 android:textColor="@color/login_text_primary"
                 android:layout_marginBottom="16dp" />
@@ -173,9 +173,9 @@
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnViewEmployees"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
+                android:layout_height="@dimen/button_height_large"
                 android:text="View All Employees"
-                android:textSize="16sp"
+                android:textSize="@dimen/text_size_normal"
                 android:textStyle="bold"
                 android:textColor="@color/primary"
                 app:icon="@android:drawable/ic_menu_view"

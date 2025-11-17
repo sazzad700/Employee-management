@@ -13,8 +13,8 @@
     <!-- Decorative Circle Background -->
     <View
         android:id="@+id/decorativeCircle1"
-        android:layout_width="300dp"
-        android:layout_height="300dp"
+        android:layout_width="@dimen/splash_circle_size_1"
+        android:layout_height="@dimen/splash_circle_size_1"
         android:background="@drawable/decorative_circle"
         android:alpha="0.08"
         app:layout_constraintTop_toTopOf="parent"
@@ -24,8 +24,8 @@
 
     <View
         android:id="@+id/decorativeCircle2"
-        android:layout_width="250dp"
-        android:layout_height="250dp"
+        android:layout_width="@dimen/splash_circle_size_2"
+        android:layout_height="@dimen/splash_circle_size_2"
         android:background="@drawable/decorative_circle"
         android:alpha="0.06"
         app:layout_constraintBottom_toBottomOf="parent"
@@ -39,7 +39,7 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:gravity="center"
-        android:layout_marginBottom="100dp"
+        android:layout_marginBottom="@dimen/splash_bottom_margin"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -56,8 +56,8 @@
 
             <com.airbnb.lottie.LottieAnimationView
                 android:id="@+id/lottieAnimation"
-                android:layout_width="280dp"
-                android:layout_height="280dp"
+                android:layout_width="@dimen/splash_animation_size"
+                android:layout_height="@dimen/splash_animation_size"
                 app:lottie_fileName="sandy_loading.json"
                 app:lottie_loop="true"
                 app:lottie_autoPlay="true"
@@ -72,7 +72,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/app_name"
-            android:textSize="36sp"
+            android:textSize="@dimen/text_size_large_title"
             android:textStyle="bold"
             android:textColor="@color/splash_text_color"
             android:fontFamily="sans-serif-medium"
@@ -88,9 +88,9 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Manage Your Team Efficiently"
-            android:textSize="17sp"
+            android:textSize="@dimen/text_size_normal"
             android:textColor="@color/splash_subtitle_color"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="@dimen/spacing_medium"
             android:fontFamily="sans-serif"
             android:letterSpacing="0.01"
             android:alpha="0.85" />
@@ -101,9 +101,9 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Loading..."
-            android:textSize="14sp"
+            android:textSize="@dimen/text_size_medium"
             android:textColor="@color/splash_subtitle_color"
-            android:layout_marginTop="24dp"
+            android:layout_marginTop="@dimen/spacing_xxlarge"
             android:fontFamily="sans-serif"
             android:alpha="0.7"
             android:visibility="visible" />
