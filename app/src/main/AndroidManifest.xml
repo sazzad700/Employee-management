@@ -22,6 +22,9 @@
             android:name=".ui.main.ViewEmployeesActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.main.EmployeeDetailsActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.main.MainActivity"
             android:exported="false" />
         <activity

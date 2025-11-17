@@ -22,6 +22,7 @@ import java.util.ArrayList;
 public class EmployeeAdapter extends RecyclerView.Adapter<EmployeeAdapter.VH> {
 
     public interface OnItemClickListener {
+        void onItemClick(Employee e, int cardIndex);
         void onEdit(Employee e);
         void onDelete(Employee e);
     }
@@ -63,8 +64,17 @@ public class EmployeeAdapter extends RecyclerView.Adapter<EmployeeAdapter.VH> {
         Drawable cardBg = ContextCompat.getDrawable(holder.itemView.getContext(), cardBackgrounds[index]);
         holder.cardContent.setBackground(cardBg);
         
-        // Setup 3-dot menu button
+        // Setup card click listener to open details page
+        holder.cardContent.setOnClickListener(v -> {
+            if (listener != null) {
+                int cardIndex = position % cardBackgrounds.length;
+                listener.onItemClick(e, cardIndex);
+            }
+        });
+        
+        // Setup 3-dot menu button (stop propagation)
         holder.menuButton.setOnClickListener(v -> {
+            v.setClickable(true);
             PopupMenu popupMenu = new PopupMenu(v.getContext(), v);
             popupMenu.getMenu().add(0, 1, 0, "Edit");
             popupMenu.getMenu().add(0, 2, 0, "Delete");

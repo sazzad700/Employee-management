@@ -20,6 +20,7 @@ import com.example.employemanagement.data.model.Employee;
 import com.example.employemanagement.ui.login.LoginActivity;
 import com.example.employemanagement.ui.main.adapter.EmployeeAdapter;
 import com.example.employemanagement.ui.main.adapter.FilterChipAdapter;
+import com.example.employemanagement.ui.main.EmployeeDetailsActivity;
 import com.example.employemanagement.ui.employee.AddEditEmployeeActivity;
 import com.example.employemanagement.utils.SessionManager;
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
@@ -137,6 +138,14 @@ public class ViewEmployeesActivity extends AppCompatActivity implements Employee
     public void onFilterSelected(String department) {
         currentFilterDepartment = department;
         applyFilters();
+    }
+
+    @Override
+    public void onItemClick(Employee e, int cardIndex) {
+        Intent intent = new Intent(this, EmployeeDetailsActivity.class);
+        intent.putExtra("employee_id", e.getId());
+        intent.putExtra("card_index", cardIndex);
+        startActivity(intent);
     }
 
     @Override

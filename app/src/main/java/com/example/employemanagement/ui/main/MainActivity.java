@@ -59,6 +59,14 @@ public class MainActivity extends AppCompatActivity implements EmployeeAdapter.O
     }
 
     @Override
+    public void onItemClick(Employee e, int cardIndex) {
+        Intent intent = new Intent(this, com.example.employemanagement.ui.main.EmployeeDetailsActivity.class);
+        intent.putExtra("employee_id", e.getId());
+        intent.putExtra("card_index", cardIndex);
+        startActivity(intent);
+    }
+
+    @Override
     public void onEdit(Employee e) {
         Intent i = new Intent(this, AddEditEmployeeActivity.class);
         i.putExtra("id", e.getId());
