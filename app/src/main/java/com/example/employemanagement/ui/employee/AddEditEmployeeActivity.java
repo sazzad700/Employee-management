@@ -5,9 +5,10 @@ import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Patterns;
 import android.widget.ArrayAdapter;
-import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.Spinner;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -22,10 +23,13 @@ public class AddEditEmployeeActivity extends AppCompatActivity {
 
     EditText etName, etEmpId, etDept, etPhone, etEmail, etAddress, etDob, etSalary;
     Spinner spinnerGender;
-    Button btnSave;
+    com.google.android.material.button.MaterialButton btnSave;
     DBHelper db;
     SessionManager sessionManager;
     int editingId = -1;
+
+    private TextView titleText;
+    private ImageView ivBack;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -40,6 +44,13 @@ public class AddEditEmployeeActivity extends AppCompatActivity {
         }
         
         setContentView(R.layout.activity_add_edit);
+        
+        // Initialize views
+        titleText = findViewById(R.id.titleText);
+        ivBack = findViewById(R.id.ivBack);
+        
+        // Setup back button
+        ivBack.setOnClickListener(v -> finish());
 
         db = new DBHelper(this);
         etName = findViewById(R.id.etName);
@@ -54,10 +65,18 @@ public class AddEditEmployeeActivity extends AppCompatActivity {
         btnSave = findViewById(R.id.btnSave);
 
         String[] genders = {"Male", "Female", "Other"};
-        spinnerGender.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, genders));
+        ArrayAdapter<String> genderAdapter = new ArrayAdapter<>(this, R.layout.spinner_item_custom, genders);
+        genderAdapter.setDropDownViewResource(R.layout.spinner_dropdown_item_custom);
+        spinnerGender.setAdapter(genderAdapter);
 
         if (getIntent() != null && getIntent().hasExtra("id")) {
             editingId = getIntent().getIntExtra("id", -1);
+            if (titleText != null) {
+                titleText.setText("Edit Employee");
+            }
+            if (btnSave != null) {
+                btnSave.setText("Update");
+            }
             Employee e = db.getEmployee(editingId);
             if (e != null) {
                 etName.setText(e.getName());
@@ -73,6 +92,13 @@ public class AddEditEmployeeActivity extends AppCompatActivity {
                     for (int i = 0; i < genders.length; i++) if (genders[i].equalsIgnoreCase(e.getGender())) pos = i;
                     spinnerGender.setSelection(pos);
                 }
+            }
+        } else {
+            if (titleText != null) {
+                titleText.setText("Add Employee");
+            }
+            if (btnSave != null) {
+                btnSave.setText("Save");
             }
         }
 
