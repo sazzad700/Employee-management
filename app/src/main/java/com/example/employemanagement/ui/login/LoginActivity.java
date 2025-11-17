@@ -1,4 +1,4 @@
-package com.example.employemanagement;
+package com.example.employemanagement.ui.login;
 
 import android.content.Intent;
 import android.os.Build;
@@ -13,6 +13,9 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
+
+import com.example.employemanagement.R;
+import com.example.employemanagement.ui.main.MainActivity;
 
 public class LoginActivity extends AppCompatActivity {
 

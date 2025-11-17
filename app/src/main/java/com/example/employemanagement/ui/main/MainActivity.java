@@ -1,4 +1,4 @@
-package com.example.employemanagement;
+package com.example.employemanagement.ui.main;
 
 import android.app.AlertDialog;
 import android.content.Intent;
@@ -9,6 +9,11 @@ import androidx.appcompat.widget.SearchView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.employemanagement.R;
+import com.example.employemanagement.data.database.DBHelper;
+import com.example.employemanagement.data.model.Employee;
+import com.example.employemanagement.ui.main.adapter.EmployeeAdapter;
+import com.example.employemanagement.ui.employee.AddEditEmployeeActivity;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import java.util.ArrayList;
@@ -73,3 +78,4 @@ public class MainActivity extends AppCompatActivity implements EmployeeAdapter.O
                 .show();
     }
 }
+

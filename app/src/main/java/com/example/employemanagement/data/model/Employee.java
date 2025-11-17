@@ -1,4 +1,4 @@
-package com.example.employemanagement;
+package com.example.employemanagement.data.model;
 
 public class Employee {
     private int id;

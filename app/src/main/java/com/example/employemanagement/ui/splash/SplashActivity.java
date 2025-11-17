@@ -1,4 +1,4 @@
-package com.example.employemanagement;
+package com.example.employemanagement.ui.splash;
 
 import android.content.Intent;
 import android.graphics.Color;
@@ -16,6 +16,9 @@ import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.core.view.WindowCompat;
+
+import com.example.employemanagement.R;
+import com.example.employemanagement.ui.login.LoginActivity;
 
 
 public class SplashActivity extends AppCompatActivity {

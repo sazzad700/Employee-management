@@ -1,4 +1,4 @@
-package com.example.employemanagement;
+package com.example.employemanagement.ui.main.adapter;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -8,6 +8,9 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.example.employemanagement.R;
+import com.example.employemanagement.data.model.Employee;
 
 import java.util.ArrayList;
 

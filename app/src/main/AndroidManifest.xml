@@ -13,16 +13,16 @@
         android:theme="@style/Theme.EmployeManagement"
         tools:targetApi="31">
         <activity
-            android:name=".AddEditEmployeeActivity"
+            android:name=".ui.employee.AddEditEmployeeActivity"
             android:exported="false" />
         <activity
-            android:name=".MainActivity"
+            android:name=".ui.main.MainActivity"
             android:exported="true" />
         <activity
-            android:name=".LoginActivity"
+            android:name=".ui.login.LoginActivity"
             android:exported="false" />
         <activity
-            android:name=".SplashActivity"
+            android:name=".ui.splash.SplashActivity"
             android:exported="true"
             android:theme="@style/Theme.EmployeManagement">
             <intent-filter>
