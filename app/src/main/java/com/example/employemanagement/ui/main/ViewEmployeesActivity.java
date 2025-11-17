@@ -12,8 +12,10 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.employemanagement.R;
 import com.example.employemanagement.data.database.DBHelper;
 import com.example.employemanagement.data.model.Employee;
+import com.example.employemanagement.ui.login.LoginActivity;
 import com.example.employemanagement.ui.main.adapter.EmployeeAdapter;
 import com.example.employemanagement.ui.employee.AddEditEmployeeActivity;
+import com.example.employemanagement.utils.SessionManager;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import java.util.ArrayList;
@@ -21,6 +23,7 @@ import java.util.ArrayList;
 public class ViewEmployeesActivity extends AppCompatActivity implements EmployeeAdapter.OnItemClickListener {
 
     DBHelper db;
+    SessionManager sessionManager;
     RecyclerView rv;
     EmployeeAdapter adapter;
     FloatingActionButton fab;
@@ -29,6 +32,15 @@ public class ViewEmployeesActivity extends AppCompatActivity implements Employee
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        
+        // Check session before allowing access
+        sessionManager = new SessionManager(this);
+        if (!sessionManager.isLoggedIn() || !sessionManager.isTokenValid()) {
+            startActivity(new Intent(this, LoginActivity.class));
+            finish();
+            return;
+        }
+        
         setContentView(R.layout.activity_view_employees);
         db = new DBHelper(this);
 

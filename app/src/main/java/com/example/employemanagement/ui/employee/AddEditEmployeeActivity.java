@@ -1,5 +1,6 @@
 package com.example.employemanagement.ui.employee;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.Patterns;
@@ -14,6 +15,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.example.employemanagement.R;
 import com.example.employemanagement.data.database.DBHelper;
 import com.example.employemanagement.data.model.Employee;
+import com.example.employemanagement.ui.login.LoginActivity;
+import com.example.employemanagement.utils.SessionManager;
 
 public class AddEditEmployeeActivity extends AppCompatActivity {
 
@@ -21,11 +24,21 @@ public class AddEditEmployeeActivity extends AppCompatActivity {
     Spinner spinnerGender;
     Button btnSave;
     DBHelper db;
+    SessionManager sessionManager;
     int editingId = -1;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        
+        // Check session before allowing access
+        sessionManager = new SessionManager(this);
+        if (!sessionManager.isLoggedIn() || !sessionManager.isTokenValid()) {
+            startActivity(new Intent(this, LoginActivity.class));
+            finish();
+            return;
+        }
+        
         setContentView(R.layout.activity_add_edit);
 
         db = new DBHelper(this);

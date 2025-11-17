@@ -16,11 +16,13 @@ import androidx.core.content.ContextCompat;
 
 import com.example.employemanagement.R;
 import com.example.employemanagement.ui.dashboard.DashboardActivity;
+import com.example.employemanagement.utils.SessionManager;
 
 public class LoginActivity extends AppCompatActivity {
 
     EditText etUser, etPass;
     Button btnLogin;
+    private SessionManager sessionManager;
 
     private final String ADMIN_USER = "admin";
     private final String ADMIN_PASS = "admin123";
@@ -28,6 +30,17 @@ public class LoginActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        
+        // Initialize SessionManager
+        sessionManager = new SessionManager(this);
+        
+        // Check if user is already logged in
+        if (sessionManager.isLoggedIn() && sessionManager.isTokenValid()) {
+            // User is already logged in, navigate to dashboard
+            startActivity(new Intent(this, DashboardActivity.class));
+            finish();
+            return;
+        }
         
         // Set status bar color to match login button color
         setupStatusBar();
@@ -46,6 +59,10 @@ public class LoginActivity extends AppCompatActivity {
                 return;
             }
             if (u.equals(ADMIN_USER) && p.equals(ADMIN_PASS)) {
+                // Save session token after successful login
+                sessionManager.createSession(u);
+                
+                // Navigate to dashboard
                 startActivity(new Intent(this, DashboardActivity.class));
                 finish();
             } else {

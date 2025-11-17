@@ -18,16 +18,22 @@ import androidx.core.content.ContextCompat;
 import androidx.core.view.WindowCompat;
 
 import com.example.employemanagement.R;
+import com.example.employemanagement.ui.dashboard.DashboardActivity;
 import com.example.employemanagement.ui.login.LoginActivity;
+import com.example.employemanagement.utils.SessionManager;
 
 
 public class SplashActivity extends AppCompatActivity {
 
     private static final int SPLASH_DURATION = 3000; // 3 seconds for beautiful animation
+    private SessionManager sessionManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        
+        // Initialize SessionManager
+        sessionManager = new SessionManager(this);
         
         // Professional fullscreen setup - hide all system UI
         setupFullscreen();
@@ -65,11 +71,20 @@ public class SplashActivity extends AppCompatActivity {
             );
         }
 
-        // Navigate to LoginActivity after delay
+        // Navigate based on session status after delay
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
-            // Transition to LoginActivity
-            // Note: Animation will stop automatically when activity finishes
-            startActivity(new Intent(SplashActivity.this, LoginActivity.class));
+            Intent intent;
+            
+            // Check if user is already logged in with valid token
+            if (sessionManager.isLoggedIn() && sessionManager.isTokenValid()) {
+                // User is logged in, navigate to dashboard
+                intent = new Intent(SplashActivity.this, DashboardActivity.class);
+            } else {
+                // User is not logged in, navigate to login
+                intent = new Intent(SplashActivity.this, LoginActivity.class);
+            }
+            
+            startActivity(intent);
             finish();
             overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
         }, SPLASH_DURATION);

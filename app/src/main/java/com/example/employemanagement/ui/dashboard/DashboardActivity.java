@@ -20,6 +20,7 @@ import com.example.employemanagement.data.model.Employee;
 import com.example.employemanagement.ui.employee.AddEditEmployeeActivity;
 import com.example.employemanagement.ui.login.LoginActivity;
 import com.example.employemanagement.ui.main.ViewEmployeesActivity;
+import com.example.employemanagement.utils.SessionManager;
 import com.google.android.material.button.MaterialButton;
 
 import java.util.ArrayList;
@@ -29,6 +30,7 @@ import java.util.Map;
 public class DashboardActivity extends AppCompatActivity {
 
     private DBHelper db;
+    private SessionManager sessionManager;
     private TextView tvTotalEmployees;
     private RecyclerView rvDepartments;
     private RecyclerView rvRecentEmployees;
@@ -42,6 +44,17 @@ public class DashboardActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        
+        // Initialize SessionManager
+        sessionManager = new SessionManager(this);
+        
+        // Check if user is logged in, if not redirect to login
+        if (!sessionManager.isLoggedIn() || !sessionManager.isTokenValid()) {
+            startActivity(new Intent(this, LoginActivity.class));
+            finish();
+            return;
+        }
+        
         setContentView(R.layout.activity_dashboard);
 
         setupStatusBar();
@@ -106,6 +119,10 @@ public class DashboardActivity extends AppCompatActivity {
                 .setTitle("Logout")
                 .setMessage("Are you sure you want to logout?")
                 .setPositiveButton("Yes", (dialog, which) -> {
+                    // Clear session token and logout
+                    sessionManager.logout();
+                    
+                    // Navigate to login and clear activity stack
                     Intent intent = new Intent(this, LoginActivity.class);
                     intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                     startActivity(intent);
