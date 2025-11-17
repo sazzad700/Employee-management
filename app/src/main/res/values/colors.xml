@@ -25,4 +25,18 @@
     <color name="login_background">#FFFFFF</color>
     <color name="login_accent_light">#E3F2FD</color>
     <color name="login_accent_medium">#90CAF9</color>
+    
+    <!-- Dashboard Dark Theme Colors -->
+    <color name="dashboard_background">#1A1A1A</color>
+    <color name="dashboard_header_bg">#2A2A2A</color>
+    <color name="dashboard_text_primary">#FFFFFF</color>
+    <color name="dashboard_text_secondary">#CCCCCC</color>
+    
+    <!-- Vibrant Card Colors -->
+    <color name="card_yellow">#FFD700</color>
+    <color name="card_orange">#FF6B35</color>
+    <color name="card_green">#4ECDC4</color>
+    <color name="card_purple">#9B59B6</color>
+    <color name="card_blue">#3498DB</color>
+    <color name="card_light_blue">#5DADE2</color>
 </resources>

@@ -6,18 +6,19 @@ import android.os.Bundle;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.employemanagement.R;
 import com.example.employemanagement.data.database.DBHelper;
 import com.example.employemanagement.data.model.Employee;
-import com.example.employemanagement.ui.employee.AddEditEmployeeActivity;
 import com.example.employemanagement.ui.login.LoginActivity;
 import com.example.employemanagement.ui.main.ViewEmployeesActivity;
 import com.example.employemanagement.utils.SessionManager;
@@ -34,9 +35,8 @@ public class DashboardActivity extends AppCompatActivity {
     private TextView tvTotalEmployees;
     private RecyclerView rvDepartments;
     private RecyclerView rvRecentEmployees;
-    private MaterialButton btnAddEmployee;
     private MaterialButton btnViewEmployees;
-    private MaterialButton btnLogout;
+    private ImageView btnLogout;
 
     private DepartmentAdapter departmentAdapter;
     private RecentEmployeeAdapter recentEmployeeAdapter;
@@ -69,10 +69,10 @@ public class DashboardActivity extends AppCompatActivity {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
             Window window = getWindow();
             window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
-            window.setStatusBarColor(ContextCompat.getColor(this, R.color.primary));
+            window.setStatusBarColor(ContextCompat.getColor(this, R.color.white));
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                 View decorView = window.getDecorView();
-                decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() & ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
+                decorView.setSystemUiVisibility(decorView.getSystemUiVisibility() | View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
             }
         }
     }
@@ -81,7 +81,6 @@ public class DashboardActivity extends AppCompatActivity {
         tvTotalEmployees = findViewById(R.id.tvTotalEmployees);
         rvDepartments = findViewById(R.id.rvDepartments);
         rvRecentEmployees = findViewById(R.id.rvRecentEmployees);
-        btnAddEmployee = findViewById(R.id.btnAddEmployee);
         btnViewEmployees = findViewById(R.id.btnViewEmployees);
         btnLogout = findViewById(R.id.btnLogout);
     }
@@ -91,8 +90,9 @@ public class DashboardActivity extends AppCompatActivity {
     }
 
     private void setupRecyclerViews() {
-        // Setup departments RecyclerView
-        rvDepartments.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
+        // Setup departments RecyclerView with GridLayout (2 columns)
+        GridLayoutManager gridLayoutManager = new GridLayoutManager(this, 2);
+        rvDepartments.setLayoutManager(gridLayoutManager);
         departmentAdapter = new DepartmentAdapter(new ArrayList<>());
         rvDepartments.setAdapter(departmentAdapter);
 
@@ -103,10 +103,6 @@ public class DashboardActivity extends AppCompatActivity {
     }
 
     private void setupClickListeners() {
-        btnAddEmployee.setOnClickListener(v -> {
-            startActivity(new Intent(this, AddEditEmployeeActivity.class));
-        });
-
         btnViewEmployees.setOnClickListener(v -> {
             startActivity(new Intent(this, ViewEmployeesActivity.class));
         });
