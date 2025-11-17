@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.chip.Chip
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/chipFilter"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginEnd="@dimen/spacing_small"
+    android:layout_marginBottom="@dimen/spacing_small"
+    android:text="All"
+    android:textSize="@dimen/text_size_small"
+    android:textStyle="bold"
+    app:chipBackgroundColor="@color/login_accent_light"
+    app:chipStrokeWidth="0dp"
+    app:chipCornerRadius="20dp"
+    app:checkedIconEnabled="false"
+    app:chipMinHeight="36dp" />

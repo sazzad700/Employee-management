@@ -2,30 +2,163 @@
 <androidx.coordinatorlayout.widget.CoordinatorLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/white">
 
-    <androidx.appcompat.widget.SearchView
-        android:id="@+id/searchView"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:queryHint="Search by name, emp id, department" />
-
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recyclerView"
-        android:layout_marginTop="56dp"
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:padding="8dp" />
+        android:fillViewport="true">
 
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Header Section -->
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@color/white"
+                android:paddingStart="@dimen/dashboard_header_padding_horizontal"
+                android:paddingEnd="@dimen/dashboard_header_padding_horizontal"
+                android:paddingTop="@dimen/dashboard_header_padding_vertical"
+                android:paddingBottom="@dimen/dashboard_header_padding_vertical"
+                android:elevation="2dp">
+
+                <ImageView
+                    android:id="@+id/ivBack"
+                    android:layout_width="@dimen/icon_size_medium"
+                    android:layout_height="@dimen/icon_size_medium"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:src="@drawable/ic_arrow_back"
+                    android:tint="@color/primary"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:padding="@dimen/spacing_small"
+                    android:contentDescription="Back" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_toEndOf="@id/ivBack"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/spacing_medium"
+                    android:text="Employee List"
+                    android:textSize="@dimen/text_size_large"
+                    android:textStyle="bold"
+                    android:textColor="@color/login_text_primary" />
+
+            </RelativeLayout>
+
+            <!-- Search and Filter Section -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/dashboard_content_padding"
+                android:background="@color/white">
+
+                <!-- Compact Search Bar -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/spacing_large"
+                    android:hint="Search employees..."
+                    app:boxCornerRadiusTopStart="@dimen/card_corner_radius_medium"
+                    app:boxCornerRadiusTopEnd="@dimen/card_corner_radius_medium"
+                    app:boxCornerRadiusBottomStart="@dimen/card_corner_radius_medium"
+                    app:boxCornerRadiusBottomEnd="@dimen/card_corner_radius_medium"
+                    app:boxStrokeWidth="2dp"
+                    app:boxStrokeWidthFocused="2dp"
+                    app:boxStrokeColor="@color/primary"
+                    app:boxBackgroundColor="@color/login_background"
+                    app:startIconDrawable="@android:drawable/ic_menu_search"
+                    app:startIconTint="@color/primary"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/searchView"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="text"
+                        android:textSize="@dimen/text_size_normal"
+                        android:textColor="@color/login_text_primary"
+                        android:hint="Search by name, ID, department..."
+                        android:minHeight="48dp"
+                        android:maxLines="1" />
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- Filter Section -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:layout_marginBottom="@dimen/spacing_large">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Filter by Department"
+                        android:textSize="@dimen/text_size_medium"
+                        android:textStyle="bold"
+                        android:textColor="@color/login_text_primary"
+                        android:layout_marginBottom="@dimen/spacing_medium" />
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/rvFilters"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:nestedScrollingEnabled="false"
+                        tools:listitem="@layout/item_filter_chip" />
+
+                </LinearLayout>
+
+                <!-- Employee Count -->
+                <TextView
+                    android:id="@+id/tvEmployeeCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0 employees"
+                    android:textSize="@dimen/text_size_small"
+                    android:textColor="@color/login_text_secondary"
+                    android:layout_marginBottom="@dimen/spacing_medium" />
+
+            </LinearLayout>
+
+            <!-- Employee List -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="@dimen/dashboard_content_padding"
+                android:paddingEnd="@dimen/dashboard_content_padding"
+                android:paddingBottom="@dimen/spacing_xxlarge"
+                android:nestedScrollingEnabled="false"
+                tools:listitem="@layout/item_employee" />
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Floating Action Button with Text -->
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
         android:id="@+id/fabAdd"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        app:layout_anchorGravity="bottom|end"
-        android:layout_margin="16dp"
-        app:srcCompat="@android:drawable/ic_input_add"
-        app:layout_anchor="@id/recyclerView" />
+        android:layout_gravity="bottom|end"
+        android:layout_margin="@dimen/spacing_large"
+        android:text="ADD"
+        android:textSize="@dimen/text_size_small"
+        android:textColor="@color/white"
+        app:icon="@android:drawable/ic_input_add"
+        app:iconTint="@color/white"
+        app:backgroundTint="@color/primary"
+        app:elevation="6dp"
+        app:cornerRadius="@dimen/card_corner_radius_xlarge" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
-

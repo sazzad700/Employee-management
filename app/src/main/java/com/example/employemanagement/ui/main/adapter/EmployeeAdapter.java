@@ -1,12 +1,17 @@
 package com.example.employemanagement.ui.main.adapter;
 
+import android.graphics.drawable.Drawable;
 import android.view.LayoutInflater;
+import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.widget.PopupMenu;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.employemanagement.R;
@@ -24,6 +29,14 @@ public class EmployeeAdapter extends RecyclerView.Adapter<EmployeeAdapter.VH> {
     ArrayList<Employee> items;
     ArrayList<Employee> itemsAll;
     OnItemClickListener listener;
+    
+    private int[] cardBackgrounds = {
+            R.drawable.card_light_blue_bg,
+            R.drawable.card_green_bg,
+            R.drawable.card_purple_bg,
+            R.drawable.card_orange_bg,
+            R.drawable.card_blue_bg
+    };
 
     public EmployeeAdapter(ArrayList<Employee> items, OnItemClickListener listener) {
         this.items = items;
@@ -44,8 +57,34 @@ public class EmployeeAdapter extends RecyclerView.Adapter<EmployeeAdapter.VH> {
         holder.tvEmpId.setText(e.getEmployeeId());
         holder.tvDept.setText(e.getDepartment());
         holder.tvEmail.setText(e.getEmail());
-        holder.btnEdit.setOnClickListener(v -> listener.onEdit(e));
-        holder.btnDelete.setOnClickListener(v -> listener.onDelete(e));
+        
+        // Apply different card background based on position (matching dashboard style)
+        int index = position % cardBackgrounds.length;
+        Drawable cardBg = ContextCompat.getDrawable(holder.itemView.getContext(), cardBackgrounds[index]);
+        holder.cardContent.setBackground(cardBg);
+        
+        // Setup 3-dot menu button
+        holder.menuButton.setOnClickListener(v -> {
+            PopupMenu popupMenu = new PopupMenu(v.getContext(), v);
+            popupMenu.getMenu().add(0, 1, 0, "Edit");
+            popupMenu.getMenu().add(0, 2, 0, "Delete");
+            
+            popupMenu.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() {
+                @Override
+                public boolean onMenuItemClick(MenuItem item) {
+                    if (item.getItemId() == 1) {
+                        listener.onEdit(e);
+                        return true;
+                    } else if (item.getItemId() == 2) {
+                        listener.onDelete(e);
+                        return true;
+                    }
+                    return false;
+                }
+            });
+            
+            popupMenu.show();
+        });
     }
 
     @Override
@@ -58,34 +97,47 @@ public class EmployeeAdapter extends RecyclerView.Adapter<EmployeeAdapter.VH> {
     }
 
     public void filter(String q) {
-        q = q.toLowerCase().trim();
-        if (q.isEmpty()) {
-            items = new ArrayList<>(itemsAll);
-        } else {
-            ArrayList<Employee> f = new ArrayList<>();
-            for (Employee e : itemsAll) {
-                if ((e.getName()!=null && e.getName().toLowerCase().contains(q)) ||
-                    (e.getEmployeeId()!=null && e.getEmployeeId().toLowerCase().contains(q)) ||
-                    (e.getDepartment()!=null && e.getDepartment().toLowerCase().contains(q))) {
-                    f.add(e);
-                }
+        filter(q, null);
+    }
+
+    public void filter(String q, String department) {
+        q = q != null ? q.toLowerCase().trim() : "";
+        ArrayList<Employee> filtered = new ArrayList<>();
+        
+        for (Employee e : itemsAll) {
+            // Check search query
+            boolean matchesSearch = q.isEmpty() || 
+                (e.getName() != null && e.getName().toLowerCase().contains(q)) ||
+                (e.getEmployeeId() != null && e.getEmployeeId().toLowerCase().contains(q)) ||
+                (e.getDepartment() != null && e.getDepartment().toLowerCase().contains(q)) ||
+                (e.getEmail() != null && e.getEmail().toLowerCase().contains(q));
+            
+            // Check department filter
+            boolean matchesDepartment = department == null || 
+                (e.getDepartment() != null && e.getDepartment().equals(department));
+            
+            if (matchesSearch && matchesDepartment) {
+                filtered.add(e);
             }
-            items = f;
         }
+        
+        items = filtered;
         notifyDataSetChanged();
     }
 
     static class VH extends RecyclerView.ViewHolder {
         TextView tvName, tvEmpId, tvDept, tvEmail;
-        ImageButton btnEdit, btnDelete;
+        ImageButton menuButton;
+        RelativeLayout cardContent;
+        
         VH(@NonNull View v) {
             super(v);
             tvName = v.findViewById(R.id.tvName);
             tvEmpId = v.findViewById(R.id.tvEmpId);
             tvDept = v.findViewById(R.id.tvDept);
             tvEmail = v.findViewById(R.id.tvEmail);
-            btnEdit = v.findViewById(R.id.btnEdit);
-            btnDelete = v.findViewById(R.id.btnDelete);
+            menuButton = v.findViewById(R.id.menuButton);
+            cardContent = v.findViewById(R.id.cardContent);
         }
     }
 }

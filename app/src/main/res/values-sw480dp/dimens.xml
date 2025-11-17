@@ -32,6 +32,9 @@
     <dimen name="recent_card_min_height">70dp</dimen>
     <dimen name="recent_card_padding">16dp</dimen>
     
+    <!-- Department Badge -->
+    <dimen name="department_badge_min_height">32dp</dimen>
+    
     <!-- Icon Sizes for Cards - Larger for large screens -->
     <dimen name="icon_size_xlarge">56dp</dimen>
     <dimen name="icon_size_xxlarge">72dp</dimen>

@@ -3,9 +3,14 @@ package com.example.employemanagement.ui.main;
 import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
+import android.widget.ImageView;
+import android.widget.TextView;
+
+import android.text.Editable;
+import android.text.TextWatcher;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.widget.SearchView;
+import androidx.appcompat.widget.PopupMenu;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -14,20 +19,29 @@ import com.example.employemanagement.data.database.DBHelper;
 import com.example.employemanagement.data.model.Employee;
 import com.example.employemanagement.ui.login.LoginActivity;
 import com.example.employemanagement.ui.main.adapter.EmployeeAdapter;
+import com.example.employemanagement.ui.main.adapter.FilterChipAdapter;
 import com.example.employemanagement.ui.employee.AddEditEmployeeActivity;
 import com.example.employemanagement.utils.SessionManager;
-import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
+import com.google.android.material.textfield.TextInputEditText;
 
 import java.util.ArrayList;
 
-public class ViewEmployeesActivity extends AppCompatActivity implements EmployeeAdapter.OnItemClickListener {
+public class ViewEmployeesActivity extends AppCompatActivity implements EmployeeAdapter.OnItemClickListener, FilterChipAdapter.OnFilterSelectedListener {
 
-    DBHelper db;
-    SessionManager sessionManager;
-    RecyclerView rv;
-    EmployeeAdapter adapter;
-    FloatingActionButton fab;
-    SearchView searchView;
+    private DBHelper db;
+    private SessionManager sessionManager;
+    private RecyclerView rv;
+    private RecyclerView rvFilters;
+    private EmployeeAdapter adapter;
+    private FilterChipAdapter filterAdapter;
+    private ExtendedFloatingActionButton fabAdd;
+    private TextInputEditText searchView;
+    private ImageView ivBack;
+    private TextView tvEmployeeCount;
+    
+    private String currentSearchQuery = "";
+    private String currentFilterDepartment = null;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -44,30 +58,85 @@ public class ViewEmployeesActivity extends AppCompatActivity implements Employee
         setContentView(R.layout.activity_view_employees);
         db = new DBHelper(this);
 
+        initializeViews();
+        setupRecyclerViews();
+        setupClickListeners();
+        loadData();
+    }
+
+    private void initializeViews() {
         rv = findViewById(R.id.recyclerView);
+        rvFilters = findViewById(R.id.rvFilters);
+        fabAdd = findViewById(R.id.fabAdd);
+        searchView = findViewById(R.id.searchView);
+        ivBack = findViewById(R.id.ivBack);
+        tvEmployeeCount = findViewById(R.id.tvEmployeeCount);
+    }
+
+    private void setupRecyclerViews() {
+        // Setup employee list RecyclerView
         rv.setLayoutManager(new LinearLayoutManager(this));
         adapter = new EmployeeAdapter(new ArrayList<>(), this);
         rv.setAdapter(adapter);
 
-        fab = findViewById(R.id.fabAdd);
-        fab.setOnClickListener(v -> startActivity(new Intent(this, AddEditEmployeeActivity.class)));
+        // Setup filter chips RecyclerView
+        rvFilters.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
+        ArrayList<String> departments = db.getAllDepartments();
+        filterAdapter = new FilterChipAdapter(departments, this);
+        rvFilters.setAdapter(filterAdapter);
+    }
 
-        searchView = findViewById(R.id.searchView);
-        searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
-           @Override public boolean onQueryTextSubmit(String query) { adapter.filter(query); return true; }
-           @Override public boolean onQueryTextChange(String newText) { adapter.filter(newText); return true; }
+    private void setupClickListeners() {
+        ivBack.setOnClickListener(v -> finish());
+        
+        fabAdd.setOnClickListener(v -> startActivity(new Intent(this, AddEditEmployeeActivity.class)));
+
+        searchView.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                currentSearchQuery = s.toString();
+                applyFilters();
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {}
         });
+    }
+
+    private void loadData() {
+        ArrayList<Employee> list = db.getAllEmployees();
+        adapter.setItems(list);
+        updateEmployeeCount();
+    }
+
+    private void applyFilters() {
+        adapter.filter(currentSearchQuery, currentFilterDepartment);
+        updateEmployeeCount();
+    }
+
+    private void updateEmployeeCount() {
+        int count = adapter.getItemCount();
+        String countText = count + (count == 1 ? " employee" : " employees");
+        tvEmployeeCount.setText(countText);
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        load();
+        loadData();
+        // Refresh filter chips in case departments changed
+        ArrayList<String> departments = db.getAllDepartments();
+        filterAdapter = new FilterChipAdapter(departments, this);
+        rvFilters.setAdapter(filterAdapter);
     }
 
-    private void load() {
-        ArrayList<Employee> list = db.getAllEmployees();
-        adapter.setItems(list);
+    @Override
+    public void onFilterSelected(String department) {
+        currentFilterDepartment = department;
+        applyFilters();
     }
 
     @Override
@@ -80,14 +149,17 @@ public class ViewEmployeesActivity extends AppCompatActivity implements Employee
     @Override
     public void onDelete(Employee e) {
         new AlertDialog.Builder(this)
-                .setTitle("Delete")
-                .setMessage("Delete employee '" + e.getName() + "'?")
-                .setPositiveButton("Yes", (d, w) -> {
+                .setTitle("Delete Employee")
+                .setMessage("Are you sure you want to delete '" + e.getName() + "'?")
+                .setPositiveButton("Delete", (d, w) -> {
                     db.deleteEmployee(e.getId());
-                    load();
+                    loadData();
+                    // Refresh filter chips
+                    ArrayList<String> departments = db.getAllDepartments();
+                    filterAdapter = new FilterChipAdapter(departments, this);
+                    rvFilters.setAdapter(filterAdapter);
                 })
-                .setNegativeButton("No", null)
+                .setNegativeButton("Cancel", null)
                 .show();
     }
 }
-
