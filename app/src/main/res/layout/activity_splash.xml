@@ -10,29 +10,61 @@
     android:paddingBottom="0dp"
     tools:context=".SplashActivity">
 
+    <!-- Decorative Circle Background -->
+    <View
+        android:id="@+id/decorativeCircle1"
+        android:layout_width="300dp"
+        android:layout_height="300dp"
+        android:background="@drawable/decorative_circle"
+        android:alpha="0.08"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginTop="-100dp"
+        android:layout_marginStart="-100dp" />
+
+    <View
+        android:id="@+id/decorativeCircle2"
+        android:layout_width="250dp"
+        android:layout_height="250dp"
+        android:background="@drawable/decorative_circle"
+        android:alpha="0.06"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginBottom="-80dp"
+        android:layout_marginEnd="-80dp" />
+
+    <!-- Main Content Container -->
     <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:gravity="center"
-        android:layout_marginBottom="80dp"
+        android:layout_marginBottom="100dp"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <!-- Lottie Animation -->
-        <com.airbnb.lottie.LottieAnimationView
-            android:id="@+id/lottieAnimation"
-            android:layout_width="200dp"
-            android:layout_height="200dp"
-            android:layout_marginBottom="32dp"
-            app:lottie_fileName="splash_animation.json"
-            app:lottie_loop="true"
-            app:lottie_autoPlay="true"
-            app:lottie_speed="1.0"
-            app:lottie_colorFilter="@color/splash_accent"
-            tools:ignore="ContentDescription" />
+        <!-- Lottie Animation Container with Shadow -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="40dp"
+            app:cardCornerRadius="0dp"
+            app:cardElevation="0dp"
+            app:cardBackgroundColor="@android:color/transparent">
+
+            <com.airbnb.lottie.LottieAnimationView
+                android:id="@+id/lottieAnimation"
+                android:layout_width="280dp"
+                android:layout_height="280dp"
+                app:lottie_fileName="sandy_loading.json"
+                app:lottie_loop="true"
+                app:lottie_autoPlay="true"
+                app:lottie_speed="1.0"
+                tools:ignore="ContentDescription" />
+
+        </androidx.cardview.widget.CardView>
 
         <!-- App Name -->
         <TextView
@@ -40,28 +72,41 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/app_name"
-            android:textSize="32sp"
+            android:textSize="36sp"
             android:textStyle="bold"
             android:textColor="@color/splash_text_color"
             android:fontFamily="sans-serif-medium"
-            android:letterSpacing="0.05"
-            android:shadowColor="#40000000"
+            android:letterSpacing="0.03"
+            android:shadowColor="@color/splash_shadow_color"
             android:shadowDx="0"
-            android:shadowDy="2"
-            android:shadowRadius="4" />
+            android:shadowDy="1"
+            android:shadowRadius="3" />
 
         <!-- Subtitle -->
         <TextView
             android:id="@+id/appSubtitle"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Manage Your Team"
-            android:textSize="16sp"
-            android:textColor="@color/splash_text_color"
-            android:alpha="0.9"
-            android:layout_marginTop="8dp"
+            android:text="Manage Your Team Efficiently"
+            android:textSize="17sp"
+            android:textColor="@color/splash_subtitle_color"
+            android:layout_marginTop="12dp"
             android:fontFamily="sans-serif"
-            android:letterSpacing="0.02" />
+            android:letterSpacing="0.01"
+            android:alpha="0.85" />
+
+        <!-- Loading Indicator Text -->
+        <TextView
+            android:id="@+id/loadingText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Loading..."
+            android:textSize="14sp"
+            android:textColor="@color/splash_subtitle_color"
+            android:layout_marginTop="24dp"
+            android:fontFamily="sans-serif"
+            android:alpha="0.7"
+            android:visibility="visible" />
 
     </LinearLayout>
 

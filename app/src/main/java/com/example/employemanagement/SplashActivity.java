@@ -17,6 +17,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.core.view.WindowCompat;
 
+
 public class SplashActivity extends AppCompatActivity {
 
     private static final int SPLASH_DURATION = 3000; // 3 seconds for beautiful animation
@@ -36,19 +37,30 @@ public class SplashActivity extends AppCompatActivity {
             getWindow().getDecorView().setBackground(gradientDrawable);
         }
 
-        // Lottie Animation is already configured in XML with autoPlay="true"
-        // It will start automatically when the view is inflated
+        // Lottie Animation is configured in XML and will autoplay
+        // The animation is set to loop infinitely via XML attributes
 
-        // Start fade-in animations for text
+        // Start fade-in animations for text elements
         TextView appName = findViewById(R.id.appName);
         TextView appSubtitle = findViewById(R.id.appSubtitle);
+        TextView loadingText = findViewById(R.id.loadingText);
         
+        // Animate app name with fade-in
         appName.startAnimation(
                 AnimationUtils.loadAnimation(this, R.anim.fade_in_slow)
         );
+        
+        // Animate subtitle with slight delay
         appSubtitle.startAnimation(
                 AnimationUtils.loadAnimation(this, R.anim.fade_in_slow)
         );
+        
+        // Animate loading text with fade-in
+        if (loadingText != null) {
+            loadingText.startAnimation(
+                    AnimationUtils.loadAnimation(this, R.anim.fade_in)
+            );
+        }
 
         // Navigate to LoginActivity after delay
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
@@ -97,6 +109,12 @@ public class SplashActivity extends AppCompatActivity {
                     | View.SYSTEM_UI_FLAG_FULLSCREEN
                     | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
                     | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY;
+            
+            // For white background, use light status bar (dark icons) on API 23+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                uiOptions |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
+            }
+            
             decorView.setSystemUiVisibility(uiOptions);
         }
     }
