@@ -1,12 +1,12 @@
 package com.example.employemanagement.ui.employee.adapter;
 
-import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
 import android.view.LayoutInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageButton;
-import android.widget.RelativeLayout;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -16,8 +16,12 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.employemanagement.R;
 import com.example.employemanagement.data.model.Employee;
+import com.example.employemanagement.utils.DepartmentColorHelper;
+import com.google.android.material.card.MaterialCardView;
 
+import java.text.NumberFormat;
 import java.util.ArrayList;
+import java.util.Locale;
 
 public class EmployeeAdapter extends RecyclerView.Adapter<EmployeeAdapter.VH> {
 
@@ -30,14 +34,6 @@ public class EmployeeAdapter extends RecyclerView.Adapter<EmployeeAdapter.VH> {
     ArrayList<Employee> items;
     ArrayList<Employee> itemsAll;
     OnItemClickListener listener;
-    
-    private int[] cardBackgrounds = {
-            R.drawable.card_light_blue_bg,
-            R.drawable.card_green_bg,
-            R.drawable.card_purple_bg,
-            R.drawable.card_orange_bg,
-            R.drawable.card_blue_bg
-    };
 
     public EmployeeAdapter(ArrayList<Employee> items, OnItemClickListener listener) {
         this.items = items;
@@ -57,17 +53,31 @@ public class EmployeeAdapter extends RecyclerView.Adapter<EmployeeAdapter.VH> {
         holder.tvName.setText(e.getName());
         holder.tvEmpId.setText(e.getEmployeeId());
         holder.tvDept.setText(e.getDepartment());
-        holder.tvEmail.setText(e.getEmail());
         
-        // Apply different card background based on position (matching dashboard style)
-        int index = position % cardBackgrounds.length;
-        Drawable cardBg = ContextCompat.getDrawable(holder.itemView.getContext(), cardBackgrounds[index]);
-        holder.cardContent.setBackground(cardBg);
+        // Format and display salary
+        NumberFormat currencyFormat = NumberFormat.getCurrencyInstance(Locale.US);
+        String formattedSalary = currencyFormat.format(e.getSalary());
+        holder.tvSalary.setText(formattedSalary);
+        
+        // Get department color and set border
+        int deptColorRes = DepartmentColorHelper.getDepartmentColor(e.getDepartment());
+        int deptColor = ContextCompat.getColor(holder.itemView.getContext(), deptColorRes);
+        holder.cardView.setStrokeColor(deptColor);
+        
+        // Set department chip background color dynamically
+        GradientDrawable deptChipBg = new GradientDrawable();
+        deptChipBg.setShape(GradientDrawable.RECTANGLE);
+        deptChipBg.setCornerRadius(8 * holder.itemView.getContext().getResources().getDisplayMetrics().density);
+        deptChipBg.setColor(deptColor);
+        holder.tvDept.setBackground(deptChipBg);
+        
+        // Set department chip text color (white for better contrast)
+        holder.tvDept.setTextColor(ContextCompat.getColor(holder.itemView.getContext(), android.R.color.white));
         
         // Setup card click listener to open details page
-        holder.cardContent.setOnClickListener(v -> {
+        holder.itemView.setOnClickListener(v -> {
             if (listener != null) {
-                int cardIndex = position % cardBackgrounds.length;
+                int cardIndex = position % 5; // For gradient matching in details
                 listener.onItemClick(e, cardIndex);
             }
         });
@@ -136,18 +146,20 @@ public class EmployeeAdapter extends RecyclerView.Adapter<EmployeeAdapter.VH> {
     }
 
     static class VH extends RecyclerView.ViewHolder {
-        TextView tvName, tvEmpId, tvDept, tvEmail;
+        MaterialCardView cardView;
+        TextView tvName, tvEmpId, tvDept, tvSalary;
         ImageButton menuButton;
-        RelativeLayout cardContent;
+        LinearLayout innerCardSection;
         
         VH(@NonNull View v) {
             super(v);
+            cardView = v.findViewById(R.id.cardView);
             tvName = v.findViewById(R.id.tvName);
             tvEmpId = v.findViewById(R.id.tvEmpId);
             tvDept = v.findViewById(R.id.tvDept);
-            tvEmail = v.findViewById(R.id.tvEmail);
+            tvSalary = v.findViewById(R.id.tvSalary);
             menuButton = v.findViewById(R.id.menuButton);
-            cardContent = v.findViewById(R.id.cardContent);
+            innerCardSection = v.findViewById(R.id.innerCardSection);
         }
     }
 }

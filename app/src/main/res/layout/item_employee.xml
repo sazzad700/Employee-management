@@ -2,115 +2,181 @@
 <com.google.android.material.card.MaterialCardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/cardView"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="@dimen/spacing_medium"
-    app:cardCornerRadius="@dimen/card_corner_radius_medium"
+    app:cardCornerRadius="16dp"
     app:cardElevation="2dp"
-    app:strokeWidth="0dp"
+    app:strokeWidth="2dp"
+    app:strokeColor="@color/primary"
     app:cardBackgroundColor="@color/white">
 
-    <RelativeLayout
-        android:id="@+id/cardContent"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="@dimen/recent_card_padding"
-        android:background="@drawable/card_light_blue_bg"
-        android:minHeight="@dimen/recent_card_min_height">
+        android:orientation="vertical"
+        android:padding="16dp">
 
-        <FrameLayout
-            android:id="@+id/iconContainer"
-            android:layout_width="@dimen/icon_size_xlarge"
-            android:layout_height="@dimen/icon_size_xlarge"
-            android:layout_alignParentStart="true"
-            android:layout_centerVertical="true"
-            android:background="@drawable/icon_circle_colored"
-            android:gravity="center">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="👤"
-                android:textSize="@dimen/icon_emoji_size_recent"
-                android:layout_gravity="center" />
-
-        </FrameLayout>
-
-        <LinearLayout
-            android:layout_width="0dp"
+        <!-- Main Content Section -->
+        <RelativeLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_toEndOf="@id/iconContainer"
-            android:layout_toStartOf="@id/menuButton"
-            android:layout_centerVertical="true"
-            android:layout_marginStart="@dimen/spacing_medium"
-            android:layout_marginEnd="@dimen/spacing_small"
-            android:orientation="vertical">
+            android:paddingBottom="12dp"
+            android:paddingStart="0dp"
+            android:paddingEnd="0dp">
 
-            <TextView
-                android:id="@+id/tvName"
-                android:layout_width="match_parent"
+            <!-- Employee Icon -->
+            <FrameLayout
+                android:id="@+id/iconContainer"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true"
+                android:background="@drawable/icon_circle_colored"
+                android:gravity="center">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="👤"
+                    android:textSize="28sp"
+                    android:layout_gravity="center" />
+
+            </FrameLayout>
+
+            <!-- Menu Button -->
+            <ImageButton
+                android:id="@+id/menuButton"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_alignParentEnd="true"
+                android:layout_alignParentTop="true"
+                android:layout_marginEnd="0dp"
+                android:src="@drawable/ic_more_vert"
+                android:tint="@color/login_text_secondary"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:padding="6dp"
+                android:contentDescription="More options" />
+
+            <!-- Employee Info -->
+            <LinearLayout
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:text="Employee Name"
-                android:textSize="@dimen/text_size_normal"
-                android:textStyle="bold"
-                android:textColor="@color/dashboard_text_primary"
-                android:maxLines="1"
-                android:ellipsize="end" />
+                android:layout_toEndOf="@id/iconContainer"
+                android:layout_toStartOf="@id/menuButton"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="12dp"
+                android:orientation="vertical"
+                android:minWidth="0dp"
+                android:baselineAligned="false"
+                android:clipChildren="false"
+                android:clipToPadding="false">
 
-            <TextView
-                android:id="@+id/tvEmpId"
+                <TextView
+                    android:id="@+id/tvName"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Employee Name"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/login_text_primary"
+                    android:maxLines="1"
+                    android:ellipsize="end" />
+
+                <TextView
+                    android:id="@+id/tvEmpId"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="EMP001"
+                    android:textSize="13sp"
+                    android:textColor="@color/login_text_secondary" />
+
+            </LinearLayout>
+
+        </RelativeLayout>
+
+        <!-- Inner Card Section - Salary and Department -->
+        <LinearLayout
+            android:id="@+id/innerCardSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal"
+            android:background="@drawable/employee_card_inner_bg"
+            android:padding="12dp"
+            android:gravity="center_vertical">
+
+            <!-- Department Chip -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🏢"
+                    android:textSize="14sp"
+                    android:layout_marginEnd="6dp" />
+
+                <TextView
+                    android:id="@+id/tvDept"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Department"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/primary"
+                    android:background="@drawable/department_chip_bg"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="6dp"
+                    android:minHeight="28dp"
+                    android:gravity="center" />
+
+            </LinearLayout>
+
+            <!-- Salary Chip -->
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="EMP001"
-                android:textSize="@dimen/text_size_small"
-                android:textColor="#B3FFFFFF"
-                android:layout_marginTop="@dimen/spacing_tiny" />
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginStart="8dp">
 
-            <TextView
-                android:id="@+id/tvEmail"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="email@example.com"
-                android:textSize="@dimen/text_size_small"
-                android:textColor="#B3FFFFFF"
-                android:layout_marginTop="@dimen/spacing_tiny"
-                android:maxLines="1"
-                android:ellipsize="end" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="💰"
+                    android:textSize="14sp"
+                    android:layout_marginEnd="6dp" />
+
+                <TextView
+                    android:id="@+id/tvSalary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="$0.00"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="#2E7D32"
+                    android:background="@drawable/salary_chip_bg"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="6dp"
+                    android:minHeight="28dp"
+                    android:gravity="center" />
+
+            </LinearLayout>
 
         </LinearLayout>
 
-        <TextView
-            android:id="@+id/tvDept"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_above="@id/menuButton"
-            android:layout_alignParentEnd="true"
-            android:text="Department"
-            android:textSize="@dimen/text_size_tiny"
-            android:textStyle="bold"
-            android:textColor="@color/dashboard_text_primary"
-            android:background="@drawable/department_badge_bg"
-            android:paddingStart="@dimen/padding_small"
-            android:paddingEnd="@dimen/padding_small"
-            android:paddingTop="@dimen/spacing_small"
-            android:paddingBottom="@dimen/spacing_small"
-            android:minHeight="@dimen/department_badge_min_height"
-            android:gravity="center"
-            android:layout_marginStart="@dimen/spacing_small"
-            android:layout_marginBottom="@dimen/spacing_small" />
-
-        <ImageButton
-            android:id="@+id/menuButton"
-            android:layout_width="@dimen/icon_size_medium"
-            android:layout_height="@dimen/icon_size_medium"
-            android:layout_alignParentEnd="true"
-            android:layout_alignParentTop="true"
-            android:src="@drawable/ic_more_vert"
-            android:tint="@color/dashboard_text_primary"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:padding="@dimen/spacing_small"
-            android:contentDescription="More options" />
-
-    </RelativeLayout>
+    </LinearLayout>
 
 </com.google.android.material.card.MaterialCardView>
