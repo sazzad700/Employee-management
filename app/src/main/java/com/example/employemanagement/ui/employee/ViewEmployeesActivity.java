@@ -1,8 +1,9 @@
 package com.example.employemanagement.ui.employee;
 
-import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -10,6 +11,10 @@ import android.text.Editable;
 import android.text.TextWatcher;
 
 import androidx.appcompat.app.AppCompatActivity;
+
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.widget.PopupMenu;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -176,19 +181,37 @@ public class ViewEmployeesActivity extends AppCompatActivity implements Employee
 
     @Override
     public void onDelete(Employee e) {
-        new AlertDialog.Builder(this)
-                .setTitle("Delete Employee")
-                .setMessage("Are you sure you want to delete '" + e.getName() + "'?")
-                .setPositiveButton("Delete", (d, w) -> {
-                    db.deleteEmployee(e.getId());
-                    loadData();
-                    // Refresh filter chips
-                    ArrayList<String> departments = db.getAllDepartments();
-                    filterAdapter = new FilterChipAdapter(departments, this);
-                    rvFilters.setAdapter(filterAdapter);
-                })
-                .setNegativeButton("Cancel", null)
-                .show();
+        // Create custom dialog layout
+        View dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_delete_employee, null);
+        
+        TextView employeeName = dialogView.findViewById(R.id.employeeName);
+        MaterialButton btnCancel = dialogView.findViewById(R.id.btnCancel);
+        MaterialButton btnDelete = dialogView.findViewById(R.id.btnDelete);
+        
+        // Set employee name
+        employeeName.setText(e.getName());
+        
+        // Create Material Alert Dialog
+        MaterialAlertDialogBuilder dialogBuilder = new MaterialAlertDialogBuilder(this)
+                .setView(dialogView)
+                .setCancelable(true);
+        
+        AlertDialog dialog = dialogBuilder.create();
+        
+        // Setup button listeners
+        btnCancel.setOnClickListener(v -> dialog.dismiss());
+        
+        btnDelete.setOnClickListener(v -> {
+            db.deleteEmployee(e.getId());
+            loadData();
+            // Refresh filter chips
+            ArrayList<String> departments = db.getAllDepartments();
+            filterAdapter = new FilterChipAdapter(departments, this);
+            rvFilters.setAdapter(filterAdapter);
+            dialog.dismiss();
+        });
+        
+        dialog.show();
     }
 }
 
