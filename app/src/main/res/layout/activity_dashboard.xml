@@ -1,8 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.core.widget.NestedScrollView
+<androidx.coordinatorlayout.widget.CoordinatorLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white">
+
+<androidx.core.widget.NestedScrollView
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white"
@@ -246,3 +251,31 @@
     </LinearLayout>
 
 </androidx.core.widget.NestedScrollView>
+
+    <!-- Floating Action Button with Text -->
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/fabAdd"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="@dimen/spacing_large"
+        android:text="ADD"
+        android:textSize="15sp"
+        android:textColor="@color/white"
+        android:textStyle="bold"
+        android:minWidth="0dp"
+        android:minHeight="0dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="14dp"
+        app:icon="@android:drawable/ic_input_add"
+        app:iconTint="@color/white"
+        app:iconSize="20dp"
+        app:iconPadding="8dp"
+        app:iconGravity="textStart"
+        app:backgroundTint="@color/primary"
+        app:elevation="6dp"
+        app:cornerRadius="@dimen/card_corner_radius_xlarge" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

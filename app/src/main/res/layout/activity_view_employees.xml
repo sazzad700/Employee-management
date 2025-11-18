@@ -8,6 +8,7 @@
     android:background="@color/white">
 
     <androidx.core.widget.NestedScrollView
+        android:id="@+id/nestedScrollView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:fillViewport="true">
@@ -63,10 +64,12 @@
 
                 <!-- Compact Search Bar -->
                 <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/searchInputLayout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="@dimen/spacing_large"
-                    android:hint="Search employees..."
+                    android:hint="Search"
+                    app:hintTextColor="@color/login_text_secondary"
                     app:boxCornerRadiusTopStart="@dimen/card_corner_radius_medium"
                     app:boxCornerRadiusTopEnd="@dimen/card_corner_radius_medium"
                     app:boxCornerRadiusBottomStart="@dimen/card_corner_radius_medium"
@@ -86,9 +89,10 @@
                         android:inputType="text"
                         android:textSize="@dimen/text_size_normal"
                         android:textColor="@color/login_text_primary"
-                        android:hint="Search by name, ID, department..."
                         android:minHeight="48dp"
-                        android:maxLines="1" />
+                        android:maxLines="1"
+                        android:focusable="true"
+                        android:focusableInTouchMode="true" />
 
                 </com.google.android.material.textfield.TextInputLayout>
 
@@ -153,10 +157,20 @@
         android:layout_gravity="bottom|end"
         android:layout_margin="@dimen/spacing_large"
         android:text="ADD"
-        android:textSize="@dimen/text_size_small"
+        android:textSize="15sp"
         android:textColor="@color/white"
+        android:textStyle="bold"
+        android:minWidth="0dp"
+        android:minHeight="0dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="14dp"
         app:icon="@android:drawable/ic_input_add"
         app:iconTint="@color/white"
+        app:iconSize="20dp"
+        app:iconPadding="8dp"
+        app:iconGravity="textStart"
         app:backgroundTint="@color/primary"
         app:elevation="6dp"
         app:cornerRadius="@dimen/card_corner_radius_xlarge" />

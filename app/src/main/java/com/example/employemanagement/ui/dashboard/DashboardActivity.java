@@ -26,6 +26,7 @@ import com.example.employemanagement.ui.employee.AddEditEmployeeActivity;
 import com.example.employemanagement.ui.employee.adapter.EmployeeAdapter;
 import com.example.employemanagement.utils.SessionManager;
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -41,6 +42,7 @@ public class DashboardActivity extends AppCompatActivity implements EmployeeAdap
     private RecyclerView rvRecentEmployees;
     private MaterialButton btnViewEmployees;
     private MaterialButton btnLogout;
+    private ExtendedFloatingActionButton fabAdd;
 
     private DepartmentAdapter departmentAdapter;
     private EmployeeAdapter recentEmployeeAdapter;
@@ -88,6 +90,7 @@ public class DashboardActivity extends AppCompatActivity implements EmployeeAdap
         rvRecentEmployees = findViewById(R.id.rvRecentEmployees);
         btnViewEmployees = findViewById(R.id.btnViewEmployees);
         btnLogout = findViewById(R.id.btnLogout);
+        fabAdd = findViewById(R.id.fabAdd);
     }
 
     private void setupDatabase() {
@@ -113,6 +116,10 @@ public class DashboardActivity extends AppCompatActivity implements EmployeeAdap
         });
 
         btnLogout.setOnClickListener(v -> showLogoutDialog());
+        
+        fabAdd.setOnClickListener(v -> {
+            startActivity(new Intent(this, AddEditEmployeeActivity.class));
+        });
     }
 
     private void showLogoutDialog() {

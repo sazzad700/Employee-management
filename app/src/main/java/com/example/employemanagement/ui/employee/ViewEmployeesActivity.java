@@ -24,6 +24,7 @@ import com.example.employemanagement.ui.employee.AddEditEmployeeActivity;
 import com.example.employemanagement.utils.SessionManager;
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
 import com.google.android.material.textfield.TextInputEditText;
+import com.google.android.material.textfield.TextInputLayout;
 
 import java.util.ArrayList;
 
@@ -37,8 +38,10 @@ public class ViewEmployeesActivity extends AppCompatActivity implements Employee
     private FilterChipAdapter filterAdapter;
     private ExtendedFloatingActionButton fabAdd;
     private TextInputEditText searchView;
+    private TextInputLayout searchInputLayout;
     private ImageView ivBack;
     private TextView tvEmployeeCount;
+    private androidx.core.widget.NestedScrollView nestedScrollView;
     
     private String currentSearchQuery = "";
     private String currentFilterDepartment = null;
@@ -69,8 +72,10 @@ public class ViewEmployeesActivity extends AppCompatActivity implements Employee
         rvFilters = findViewById(R.id.rvFilters);
         fabAdd = findViewById(R.id.fabAdd);
         searchView = findViewById(R.id.searchView);
+        searchInputLayout = findViewById(R.id.searchInputLayout);
         ivBack = findViewById(R.id.ivBack);
         tvEmployeeCount = findViewById(R.id.tvEmployeeCount);
+        nestedScrollView = findViewById(R.id.nestedScrollView);
     }
 
     private void setupRecyclerViews() {
@@ -90,6 +95,21 @@ public class ViewEmployeesActivity extends AppCompatActivity implements Employee
         ivBack.setOnClickListener(v -> finish());
         
         fabAdd.setOnClickListener(v -> startActivity(new Intent(this, AddEditEmployeeActivity.class)));
+
+        // Scroll to top when search box is clicked
+        searchView.setOnClickListener(v -> {
+            if (nestedScrollView != null) {
+                nestedScrollView.smoothScrollTo(0, 0);
+            }
+        });
+        
+        // Also scroll to top when clicking on the TextInputLayout
+        searchInputLayout.setOnClickListener(v -> {
+            if (nestedScrollView != null) {
+                nestedScrollView.smoothScrollTo(0, 0);
+            }
+            searchView.requestFocus();
+        });
 
         searchView.addTextChangedListener(new TextWatcher() {
             @Override

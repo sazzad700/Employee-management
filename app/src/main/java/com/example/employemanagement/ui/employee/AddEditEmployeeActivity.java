@@ -13,6 +13,8 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.android.material.textfield.MaterialAutoCompleteTextView;
+
 import com.example.employemanagement.R;
 import com.example.employemanagement.data.database.DBHelper;
 import com.example.employemanagement.data.model.Employee;
@@ -21,7 +23,8 @@ import com.example.employemanagement.utils.SessionManager;
 
 public class AddEditEmployeeActivity extends AppCompatActivity {
 
-    EditText etName, etEmpId, etDept, etPhone, etEmail, etAddress, etDob, etSalary;
+    EditText etName, etEmpId, etPhone, etEmail, etAddress, etDob, etSalary;
+    MaterialAutoCompleteTextView etDept;
     Spinner spinnerGender;
     com.google.android.material.button.MaterialButton btnSave;
     DBHelper db;
@@ -64,10 +67,50 @@ public class AddEditEmployeeActivity extends AppCompatActivity {
         spinnerGender = findViewById(R.id.spinnerGender);
         btnSave = findViewById(R.id.btnSave);
 
+        // Setup Gender Spinner
         String[] genders = {"Male", "Female", "Other"};
         ArrayAdapter<String> genderAdapter = new ArrayAdapter<>(this, R.layout.spinner_item_custom, genders);
         genderAdapter.setDropDownViewResource(R.layout.spinner_dropdown_item_custom);
         spinnerGender.setAdapter(genderAdapter);
+
+        // Setup Department Dropdown with common departments
+        java.util.ArrayList<String> departmentList = new java.util.ArrayList<>();
+        
+        // Add common departments
+        String[] commonDepartments = {
+            "Software",
+            "HR",
+            "Manager",
+            "Intern",
+            "Marketing",
+            "Sales",
+            "Finance",
+            "IT",
+            "Operations",
+            "Engineering",
+            "Design",
+            "Support"
+        };
+        
+        // Add common departments to list
+        for (String dept : commonDepartments) {
+            departmentList.add(dept);
+        }
+        
+        // Add existing departments from database (if any)
+        java.util.ArrayList<String> existingDepartments = db.getAllDepartments();
+        for (String dept : existingDepartments) {
+            if (dept != null && !dept.isEmpty() && !departmentList.contains(dept)) {
+                departmentList.add(dept);
+            }
+        }
+        
+        // Sort the list alphabetically
+        java.util.Collections.sort(departmentList);
+        
+        ArrayAdapter<String> departmentAdapter = new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, departmentList);
+        etDept.setAdapter(departmentAdapter);
+        etDept.setThreshold(1); // Show suggestions after typing 1 character
 
         if (getIntent() != null && getIntent().hasExtra("id")) {
             editingId = getIntent().getIntExtra("id", -1);
