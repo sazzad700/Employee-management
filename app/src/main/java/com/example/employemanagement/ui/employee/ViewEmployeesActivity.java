@@ -1,4 +1,4 @@
-package com.example.employemanagement.ui.main;
+package com.example.employemanagement.ui.employee;
 
 import android.app.AlertDialog;
 import android.content.Intent;
@@ -18,9 +18,8 @@ import com.example.employemanagement.R;
 import com.example.employemanagement.data.database.DBHelper;
 import com.example.employemanagement.data.model.Employee;
 import com.example.employemanagement.ui.login.LoginActivity;
-import com.example.employemanagement.ui.main.adapter.EmployeeAdapter;
-import com.example.employemanagement.ui.main.adapter.FilterChipAdapter;
-import com.example.employemanagement.ui.main.EmployeeDetailsActivity;
+import com.example.employemanagement.ui.employee.adapter.EmployeeAdapter;
+import com.example.employemanagement.ui.employee.adapter.FilterChipAdapter;
 import com.example.employemanagement.ui.employee.AddEditEmployeeActivity;
 import com.example.employemanagement.utils.SessionManager;
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
@@ -172,3 +171,4 @@ public class ViewEmployeesActivity extends AppCompatActivity implements Employee
                 .show();
     }
 }
+

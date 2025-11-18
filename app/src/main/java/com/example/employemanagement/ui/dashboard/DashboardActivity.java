@@ -20,7 +20,7 @@ import com.example.employemanagement.R;
 import com.example.employemanagement.data.database.DBHelper;
 import com.example.employemanagement.data.model.Employee;
 import com.example.employemanagement.ui.login.LoginActivity;
-import com.example.employemanagement.ui.main.ViewEmployeesActivity;
+import com.example.employemanagement.ui.employee.ViewEmployeesActivity;
 import com.example.employemanagement.utils.SessionManager;
 import com.google.android.material.button.MaterialButton;
 

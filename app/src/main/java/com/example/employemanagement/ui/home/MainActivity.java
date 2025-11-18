@@ -1,4 +1,4 @@
-package com.example.employemanagement.ui.main;
+package com.example.employemanagement.ui.home;
 
 import android.app.AlertDialog;
 import android.content.Intent;
@@ -12,8 +12,9 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.employemanagement.R;
 import com.example.employemanagement.data.database.DBHelper;
 import com.example.employemanagement.data.model.Employee;
-import com.example.employemanagement.ui.main.adapter.EmployeeAdapter;
+import com.example.employemanagement.ui.employee.adapter.EmployeeAdapter;
 import com.example.employemanagement.ui.employee.AddEditEmployeeActivity;
+import com.example.employemanagement.ui.employee.EmployeeDetailsActivity;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import java.util.ArrayList;
@@ -60,7 +61,7 @@ public class MainActivity extends AppCompatActivity implements EmployeeAdapter.O
 
     @Override
     public void onItemClick(Employee e, int cardIndex) {
-        Intent intent = new Intent(this, com.example.employemanagement.ui.main.EmployeeDetailsActivity.class);
+        Intent intent = new Intent(this, EmployeeDetailsActivity.class);
         intent.putExtra("employee_id", e.getId());
         intent.putExtra("card_index", cardIndex);
         startActivity(intent);

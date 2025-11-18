@@ -19,13 +19,13 @@
             android:name=".ui.dashboard.DashboardActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.main.ViewEmployeesActivity"
+            android:name=".ui.employee.ViewEmployeesActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.main.EmployeeDetailsActivity"
+            android:name=".ui.employee.EmployeeDetailsActivity"
             android:exported="false" />
         <activity
-            android:name=".ui.main.MainActivity"
+            android:name=".ui.home.MainActivity"
             android:exported="false" />
         <activity
             android:name=".ui.login.LoginActivity"

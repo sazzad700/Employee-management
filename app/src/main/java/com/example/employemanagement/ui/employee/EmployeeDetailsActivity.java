@@ -1,4 +1,4 @@
-package com.example.employemanagement.ui.main;
+package com.example.employemanagement.ui.employee;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -337,3 +337,4 @@ public class EmployeeDetailsActivity extends AppCompatActivity {
         loadEmployeeDetails();
     }
 }
+

@@ -1,4 +1,4 @@
-package com.example.employemanagement.ui.main.adapter;
+package com.example.employemanagement.ui.employee.adapter;
 
 import android.view.LayoutInflater;
 import android.view.View;
