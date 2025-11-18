@@ -206,6 +206,22 @@ public class DBHelper extends SQLiteOpenHelper {
     }
 
     /**
+     * Get total salary of all employees
+     */
+    public double getTotalSalary() {
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor c = db.rawQuery("SELECT SUM(" + COL_SALARY + ") FROM " + TABLE_EMPLOYEE, null);
+        double totalSalary = 0.0;
+        if (c.moveToFirst()) {
+            if (!c.isNull(0)) {
+                totalSalary = c.getDouble(0);
+            }
+        }
+        c.close();
+        return totalSalary;
+    }
+
+    /**
      * Get count of employees by department
      */
     public int getEmployeeCountByDepartment(String department) {
@@ -237,6 +253,23 @@ public class DBHelper extends SQLiteOpenHelper {
         }
         c.close();
         return departments;
+    }
+
+    /**
+     * Get total salary by department
+     */
+    public double getTotalSalaryByDepartment(String department) {
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor c = db.rawQuery("SELECT SUM(" + COL_SALARY + ") FROM " + TABLE_EMPLOYEE + " WHERE " + COL_DEPT + "=?",
+                new String[]{department});
+        double totalSalary = 0.0;
+        if (c.moveToFirst()) {
+            if (!c.isNull(0)) {
+                totalSalary = c.getDouble(0);
+            }
+        }
+        c.close();
+        return totalSalary;
     }
 
     /**

@@ -21,6 +21,9 @@ import com.example.employemanagement.data.database.DBHelper;
 import com.example.employemanagement.data.model.Employee;
 import com.example.employemanagement.ui.login.LoginActivity;
 import com.example.employemanagement.ui.employee.ViewEmployeesActivity;
+import com.example.employemanagement.ui.employee.EmployeeDetailsActivity;
+import com.example.employemanagement.ui.employee.AddEditEmployeeActivity;
+import com.example.employemanagement.ui.employee.adapter.EmployeeAdapter;
 import com.example.employemanagement.utils.SessionManager;
 import com.google.android.material.button.MaterialButton;
 
@@ -28,18 +31,19 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-public class DashboardActivity extends AppCompatActivity {
+public class DashboardActivity extends AppCompatActivity implements EmployeeAdapter.OnItemClickListener {
 
     private DBHelper db;
     private SessionManager sessionManager;
     private TextView tvTotalEmployees;
+    private TextView tvTotalSalary;
     private RecyclerView rvDepartments;
     private RecyclerView rvRecentEmployees;
     private MaterialButton btnViewEmployees;
-    private ImageView btnLogout;
+    private MaterialButton btnLogout;
 
     private DepartmentAdapter departmentAdapter;
-    private RecentEmployeeAdapter recentEmployeeAdapter;
+    private EmployeeAdapter recentEmployeeAdapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -79,6 +83,7 @@ public class DashboardActivity extends AppCompatActivity {
 
     private void initializeViews() {
         tvTotalEmployees = findViewById(R.id.tvTotalEmployees);
+        tvTotalSalary = findViewById(R.id.tvTotalSalary);
         rvDepartments = findViewById(R.id.rvDepartments);
         rvRecentEmployees = findViewById(R.id.rvRecentEmployees);
         btnViewEmployees = findViewById(R.id.btnViewEmployees);
@@ -96,9 +101,9 @@ public class DashboardActivity extends AppCompatActivity {
         departmentAdapter = new DepartmentAdapter(new ArrayList<>());
         rvDepartments.setAdapter(departmentAdapter);
 
-        // Setup recent employees RecyclerView
+        // Setup recent employees RecyclerView - using same EmployeeAdapter as ViewEmployeesActivity
         rvRecentEmployees.setLayoutManager(new LinearLayoutManager(this));
-        recentEmployeeAdapter = new RecentEmployeeAdapter(new ArrayList<>());
+        recentEmployeeAdapter = new EmployeeAdapter(new ArrayList<>(), this);
         rvRecentEmployees.setAdapter(recentEmployeeAdapter);
     }
 
@@ -132,15 +137,21 @@ public class DashboardActivity extends AppCompatActivity {
         // Load total employees count
         int totalCount = db.getTotalEmployeeCount();
         tvTotalEmployees.setText(String.valueOf(totalCount));
+        
+        // Load total salary for all employees
+        double allEmployeesTotalSalary = db.getTotalSalary();
+        java.text.NumberFormat currencyFormat = java.text.NumberFormat.getCurrencyInstance(java.util.Locale.US);
+        String formattedSalary = currencyFormat.format(allEmployeesTotalSalary);
+        tvTotalSalary.setText(formattedSalary);
 
-        // Load employees by department
+        // Load employees by department with salary information
         ArrayList<String> departments = db.getAllDepartments();
-        LinkedHashMap<String, Integer> departmentMap = new LinkedHashMap<>();
+        ArrayList<DepartmentData> departmentList = new ArrayList<>();
         for (String dept : departments) {
             int count = db.getEmployeeCountByDepartment(dept);
-            departmentMap.put(dept, count);
+            double totalSalary = db.getTotalSalaryByDepartment(dept);
+            departmentList.add(new DepartmentData(dept, count, totalSalary));
         }
-        ArrayList<Map.Entry<String, Integer>> departmentList = new ArrayList<>(departmentMap.entrySet());
         departmentAdapter.setItems(departmentList);
 
         // Load recently added employees (last 5)
@@ -153,6 +164,35 @@ public class DashboardActivity extends AppCompatActivity {
         super.onResume();
         // Refresh data when returning to dashboard
         loadDashboardData();
+    }
+
+    // EmployeeAdapter click listeners
+    @Override
+    public void onItemClick(Employee e, int cardIndex) {
+        Intent intent = new Intent(this, EmployeeDetailsActivity.class);
+        intent.putExtra("employee_id", e.getId());
+        intent.putExtra("card_index", cardIndex);
+        startActivity(intent);
+    }
+
+    @Override
+    public void onEdit(Employee e) {
+        Intent i = new Intent(this, AddEditEmployeeActivity.class);
+        i.putExtra("id", e.getId());
+        startActivity(i);
+    }
+
+    @Override
+    public void onDelete(Employee e) {
+        new AlertDialog.Builder(this)
+                .setTitle("Delete Employee")
+                .setMessage("Are you sure you want to delete '" + e.getName() + "'?")
+                .setPositiveButton("Delete", (d, w) -> {
+                    db.deleteEmployee(e.getId());
+                    loadDashboardData();
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
     }
 }
 

@@ -14,12 +14,13 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.employemanagement.R;
 
+import java.text.NumberFormat;
 import java.util.ArrayList;
-import java.util.Map;
+import java.util.Locale;
 
 public class DepartmentAdapter extends RecyclerView.Adapter<DepartmentAdapter.VH> {
 
-    ArrayList<Map.Entry<String, Integer>> items;
+    ArrayList<DepartmentData> items;
     private int[] cardBackgrounds = {
             R.drawable.card_orange_bg,
             R.drawable.card_green_bg,
@@ -32,7 +33,7 @@ public class DepartmentAdapter extends RecyclerView.Adapter<DepartmentAdapter.VH
             "💼", "👨‍💻", "🏭", "📊", "🔧"
     };
 
-    public DepartmentAdapter(ArrayList<Map.Entry<String, Integer>> items) {
+    public DepartmentAdapter(ArrayList<DepartmentData> items) {
         this.items = items;
     }
 
@@ -44,12 +45,17 @@ public class DepartmentAdapter extends RecyclerView.Adapter<DepartmentAdapter.VH
 
     @Override
     public void onBindViewHolder(@NonNull VH holder, int position) {
-        Map.Entry<String, Integer> entry = items.get(position);
+        DepartmentData data = items.get(position);
         
         // Set department name in uppercase
-        String deptName = entry.getKey().toUpperCase();
+        String deptName = data.getDepartmentName().toUpperCase();
         holder.tvDepartmentName.setText(deptName);
-        holder.tvDepartmentCount.setText(String.valueOf(entry.getValue()));
+        holder.tvDepartmentCount.setText(String.valueOf(data.getEmployeeCount()));
+        
+        // Format and display salary
+        NumberFormat currencyFormat = NumberFormat.getCurrencyInstance(Locale.US);
+        String formattedSalary = currencyFormat.format(data.getTotalSalary());
+        holder.tvDepartmentSalaryText.setText(formattedSalary);
         
         // Apply different card background and emoji based on position
         int index = position % cardBackgrounds.length;
@@ -63,13 +69,13 @@ public class DepartmentAdapter extends RecyclerView.Adapter<DepartmentAdapter.VH
         return items.size();
     }
 
-    public void setItems(ArrayList<Map.Entry<String, Integer>> list) {
+    public void setItems(ArrayList<DepartmentData> list) {
         this.items = list;
         notifyDataSetChanged();
     }
 
     static class VH extends RecyclerView.ViewHolder {
-        TextView tvDepartmentName, tvDepartmentCount, iconEmoji;
+        TextView tvDepartmentName, tvDepartmentCount, tvDepartmentSalaryText, iconEmoji;
         FrameLayout iconContainer;
         RelativeLayout cardContent;
         
@@ -77,6 +83,7 @@ public class DepartmentAdapter extends RecyclerView.Adapter<DepartmentAdapter.VH
             super(v);
             tvDepartmentName = v.findViewById(R.id.tvDepartmentName);
             tvDepartmentCount = v.findViewById(R.id.tvDepartmentCount);
+            tvDepartmentSalaryText = v.findViewById(R.id.tvDepartmentSalaryText);
             iconContainer = v.findViewById(R.id.iconContainer);
             iconEmoji = v.findViewById(R.id.iconEmoji);
             cardContent = v.findViewById(R.id.cardContent);

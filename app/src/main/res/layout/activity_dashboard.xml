@@ -46,17 +46,37 @@
                 android:textStyle="bold"
                 android:textColor="@color/login_text_primary" />
 
-            <ImageView
+            <!-- Logout Button -->
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnLogout"
-                android:layout_width="32dp"
-                android:layout_height="32dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
-                android:background="@drawable/share_icon_bg"
-                android:src="@android:drawable/ic_menu_close_clear_cancel"
-                android:contentDescription="Logout"
-                android:padding="8dp"
-                android:tint="@color/login_text_primary" />
+                android:text="Logout"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="@color/login_text_primary"
+                app:icon="@drawable/ic_logout"
+                app:iconTint="@color/login_text_primary"
+                app:iconGravity="textStart"
+                app:iconPadding="6dp"
+                app:iconSize="18dp"
+                android:backgroundTint="#FFF5F5F5"
+                app:strokeColor="#FFE5E7EB"
+                app:strokeWidth="1dp"
+                app:cornerRadius="8dp"
+                app:elevation="0dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"
+                android:minHeight="36dp"
+                android:minWidth="0dp"
+                android:insetLeft="0dp"
+                android:insetTop="0dp"
+                android:insetRight="0dp"
+                android:insetBottom="0dp" />
 
         </RelativeLayout>
 
@@ -119,6 +139,39 @@
                             android:text="Active employees in system"
                             android:textSize="@dimen/text_size_medium"
                             android:textColor="#99000000" />
+
+                        <!-- Total Salary Badge -->
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="16dp"
+                            android:orientation="horizontal"
+                            android:gravity="center_vertical"
+                            android:background="@drawable/total_salary_badge_bg"
+                            android:paddingStart="16dp"
+                            android:paddingEnd="16dp"
+                            android:paddingTop="10dp"
+                            android:paddingBottom="10dp"
+                            android:minHeight="36dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="💰"
+                                android:textSize="16sp"
+                                android:layout_marginEnd="8dp" />
+
+                            <TextView
+                                android:id="@+id/tvTotalSalary"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="$0.00"
+                                android:textSize="16sp"
+                                android:textStyle="bold"
+                                android:textColor="#000000"
+                                android:letterSpacing="0.02" />
+
+                        </LinearLayout>
 
                     </LinearLayout>
 
